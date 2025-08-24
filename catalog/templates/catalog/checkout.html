@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Оформление заказа</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p}}
+
+        <h3>Сумма заказа: {{ cart.total_price }}</h3>
+        <button type="submit">Оформить заказ</button>
+    </form>
+
+    <a href="{% url 'cart_detail' %}">Вернуться в корзину</a>
+
+</body>
+</html>

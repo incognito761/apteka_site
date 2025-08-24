@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+{% extends 'catalog/base.html' %}
+
+{% block title %}Поиск лекарств{% endblock %}
+
+{% block content %}
+<h1>Поиск лекарств</h1>
+
+<form method="get" action="{% url 'catalog:search' %}" class="grid">
+    <input type="text" name="q" placeholder="Введите название" value="{{ request.GET.q }}">
+    <button type="submit">Искать</button>
+</form>
+
+<hr>
+
+<h2>Популярное</h2>
+<div class="grid">
+    {% for m in featured %}
+    <article>
+        <header>
+            <a href="{% url 'catalog:medicine_detail' m.id %}">
+                {{ m.name }}
+            </a>
+        </header>
+        <p>
+            {{ m.dosage_form }} · {{ m.strength }}
+            {% if m.min_price %}
+                · <strong>от {{ m.min_price }}₸</strong>
+            {% endif %}
+        </p>
+    </article>
+    {% empty %}
+    <p>Пока нет данных.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+</body>
+</html>

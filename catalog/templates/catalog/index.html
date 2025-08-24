@@ -1,0 +1,31 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+  <h1>Каталог лекарств</h1>
+
+  <form class="search" method="get" action="{% url 'catalog:search' %}">
+    <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Введите название лекарства">
+    <button type="submit">Поиск</button>
+  </form>
+
+  <h2>Популярное</h2>
+  <ul class="clean">
+    {% for med in medicines %}
+      <li class="card">
+        <div>
+          <a href="{% url 'catalog:medicine_detail' med.pk %}">
+            <strong>{{ med.name }}</strong>
+          </a><br>
+          <small>{{ med.dosage_form }} · {{ med.strength }}</small>
+        </div>
+        {% if med.min_price %}
+          <span>от {{ med.min_price }} ₸</span>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>Пока нет данных.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

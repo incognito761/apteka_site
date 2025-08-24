@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ №{{ order.id }}</title>
+</head>
+<body>
+    <h1>Заказ №{{ order.id }}</h1>
+    <p>Дата: {{ order.created_at|date:"d.m.Y H:i" }}</p>
+    <p>Статус оплаты: {% if order.is_paid %} Оплачен {% else %} Не оплачен {% endif %}</p>
+    <p>Имя: {{ order.full_name }}</p>
+    <p>Телефон: {{ order.phone }}</p>
+    <p>Адрес: {{ order.address }}</p>
+
+    <h2>Товары:</h2>
+    <ul>
+        {% for item in order.items.all %}
+            <li>{{ item.product }} — {{ item.quantity }} шт. × {{ item.price }} тг</li>
+        {% endfor %}
+    </ul>
+
+    <p><b>Итого:</b> {{ order.total_price }} тг</p>
+
+    <a href="{% url 'my_orders' %}">Вернуться к заказам</a>
+</body>
+</html>

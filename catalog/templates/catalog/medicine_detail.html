@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>{{ medicine.name }}</h1>
+<p>Описание: {{ medicine.description }}</p>
+<p>Цена: {{ medicine.price }} тг</p>
+<p>Аптека: <a href="{% url 'catalog:pharmacy_detail' medicine.pharmacy.pk %}">{{ medicine.pharmacy.name }}</a></p>
+</body>
+</html>

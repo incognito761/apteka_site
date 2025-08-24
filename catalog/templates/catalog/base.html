@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Аптека{% endblock %}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'catalog:index' %}">Каталог лекарств</a></h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'catalog:search' %}">Поиск</a></li>
+                <li><a href="/admin/">Админка</a></li>
+
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'catalog:my_orders' %}">Мои заказы</a></li>
+                    <li><a href="{% url 'catalog:logout' %}">Выйти</a></li>
+                {% else %}
+                    <li><a href="{% url 'catalog:login' %}">Войти</a></li>
+                    <li><a href="{% url 'catalog:register' %}">Регистрация</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2025 Онлайн-аптека</p>
+    </footer>
+</body>
+</html>
